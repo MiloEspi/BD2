@@ -1,25 +1,52 @@
 package unlp.info.bd2.model;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "route")
 public class Route {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
+    @Column
     private float price;
 
+    @Column
     private float totalKm;
 
+    @Column
     private int maxNumberUsers;
 
-    private List<Stop> stops;
+    @ManyToMany(cascade = CascadeType.PERSIST)
+    @JoinTable(
+        name = "route_stop",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "stop_id")
+    )
+    private List<Stop> stops = new ArrayList<>();
 
-    private List<DriverUser> driverList;
+    @ManyToMany
+    @JoinTable(
+        name = "route_driver",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "driver_id")
+    )
+    private List<DriverUser> driverList = new ArrayList<>();
 
-    private List<TourGuideUser> tourGuideList;
+    @ManyToMany
+    @JoinTable(
+        name = "route_guide",
+        joinColumns = @JoinColumn(name = "route_id"),
+        inverseJoinColumns = @JoinColumn(name = "guide_id")
+    )
+    private List<TourGuideUser> tourGuideList = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -83,6 +110,27 @@ public class Route {
 
     public void setTourGuideList(List<TourGuideUser> tourGuideList) {
         this.tourGuideList = tourGuideList;
+    }
+
+    public void addStop(Stop stop) {
+        this.stops.add(stop);
+        stop.getRoutes().add(this);
+    }
+
+    public void addDriver(DriverUser d) {
+        this.driverList.add(d);
+        if (d.getRoutes() == null) {
+            d.setRouts(new java.util.ArrayList<>());
+        }
+        d.getRoutes().add(this);
+    }
+
+    public void addTourGuide(TourGuideUser t) {
+        this.tourGuideList.add(t);
+        if (t.getRoutes() == null) {
+            t.setRoutes(new java.util.ArrayList<>());
+        }
+        t.getRoutes().add(this);
     }
 
 }

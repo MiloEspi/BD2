@@ -1,13 +1,20 @@
 package unlp.info.bd2.model;
 
-
+import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "driver_user")   // tabla propia con TODAS las columnas del padre + expedient
+// Sin @PrimaryKeyJoinColumn — no hay FK al padre en TABLE_PER_CLASS
+// Sin @DiscriminatorValue — no aplica
 public class DriverUser extends User {
 
+    @Column
     private String expedient;
 
-    private List<Route> routes;
+    @ManyToMany(mappedBy = "driverList")
+    private List<Route> routes = new ArrayList<>();
 
     public String getExpedient() {
         return expedient;
@@ -21,7 +28,7 @@ public class DriverUser extends User {
         return routes;
     }
 
-    public void setRouts(List<Route> routs) {
-        this.routes = routs;
+    public void setRoutes(List<Route> routes) {
+        this.routes = routes;
     }
 }

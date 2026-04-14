@@ -1,28 +1,43 @@
 package unlp.info.bd2.model;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+@Entity
+@Table(name = "users")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+// Sin @DiscriminatorColumn ni @DiscriminatorValue — no aplican en TABLE_PER_CLASS
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO) // TABLE_PER_CLASS necesita IDs únicos entre tablas
     private Long id;
 
+    @Column(nullable = false, unique = true)
     private String username;
 
+    @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
     private String email;
 
+    @Column
     private Date birthdate;
 
+    @Column
     private String phoneNumber;
 
+    @Column
     private boolean active;
 
-    private List<Purchase> purchaseList;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Purchase> purchaseList = new ArrayList<>();
 
 
     public Long getId() {

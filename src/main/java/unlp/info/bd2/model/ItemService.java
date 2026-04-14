@@ -1,14 +1,24 @@
 package unlp.info.bd2.model;
 
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "item_service")
 public class ItemService {
 
-    Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    @Column
     private int quantity;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "purchase_id")
     private Purchase purchase;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "service_id")
     private Service service;
 
     public Long getId() {

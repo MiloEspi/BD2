@@ -1,16 +1,25 @@
 package unlp.info.bd2.model;
 
+import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "supplier")
 public class Supplier {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column
     private String businessName;
 
+    @Column
     private String authorizationNumber;
 
-    private List<Service> services;
+    @OneToMany(mappedBy = "supplier", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Service> services = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -42,6 +51,11 @@ public class Supplier {
 
     public void setServices(List<Service> services) {
         this.services = services;
+    }
+
+    public void addService(Service s) {
+        this.services.add(s);
+        s.setSupplier(this);
     }
 
 }
